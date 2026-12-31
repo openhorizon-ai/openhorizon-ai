@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>NVRSAYNVR</title>
+<meta name="claude:search" content="Storefront website for NVRSAYNVR, a Canadian sports company offering group training and apparel for basketball, soccer, football and tennis, with golf, hockey and cricket marked coming soon. Visitors browse each sport, request a training group and add clothing to a bag. Navy, minimalist and futuristic, with rendered mountain scenes in the style of a premium outdoor brand.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Group training and apparel for basketball, soccer, football and tennis.">
+<meta name="theme-color" content="#071433">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="top">
+  <!-- LOGO: replace the contents of both .logo links (header and footer) with <img src="assets/logo.svg" alt="NVRSAYNVR"> -->
+  <a class="logo" href="#top" aria-label="NVRSAYNVR home"><b>NVR</b><i>SAY</i><b>NVR</b></a>
+  <nav id="nav" aria-label="Sports">
+    <a href="#basketball">Basketball</a>
+    <a href="#soccer">Soccer</a>
+    <a href="#football">Football</a>
+    <a href="#tennis">Tennis</a>
+    <a class="later" href="#coming-soon">Coming soon</a>
+  </nav>
+  <div class="tools">
+    <a class="join" href="#train">Join a group</a>
+    <button id="bagBtn" type="button" aria-haspopup="dialog">Bag <span id="bagCount">0</span></button>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <img src="assets/hero.jpg" alt="A basketball, soccer ball, football and tennis ball on a dark reflective court beneath snow-covered mountains" width="1920" height="1080" fetchpriority="high">
+    <div class="copy">
+      <h1>Train together. Whatever the season.</h1>
+      <p>Group training and apparel for basketball, soccer, football and tennis.</p>
+      <p class="acts"><a class="btn light" href="#train">Find a group</a><a class="btn line" href="#basketball">Shop apparel</a></p>
+    </div>
+  </section>
+
+  <div id="sports"></div>
+
+  <section id="coming-soon" class="soon">
+    <div class="wrap">
+      <h2>Next up</h2>
+      <p>Golf, hockey and cricket are in development. They’ll open here when groups and gear are ready.</p>
+    </div>
+    <ul id="soonList"></ul>
+  </section>
+
+  <section id="train" class="train">
+    <div class="wrap">
+      <div class="lead">
+        <h2>Find your group</h2>
+        <p>Tell us your sport and level, and we’ll match you with a group that trains the way you do.</p>
+        <dl>
+          <div><dt>Small groups</dt><dd>Every session has a player cap, so coaches can see everyone.</dd></div>
+          <div><dt>Set by level</dt><dd>You train beside people working on the same things.</dd></div>
+          <div><dt>All year</dt><dd>Outdoors while the weather holds, indoors when it doesn’t.</dd></div>
+        </dl>
+      </div>
+      <form id="form" novalidate>
+        <fieldset><legend>Sport</legend><div class="pills" id="fSport"></div></fieldset>
+        <label for="fGroup">Group</label><select id="fGroup"></select>
+        <div class="two">
+          <div><label for="fName">Name</label><input id="fName" autocomplete="name" required></div>
+          <div><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required></div>
+        </div>
+        <label for="fNote">Anything we should know? <span>Optional</span></label><textarea id="fNote" rows="3"></textarea>
+        <button class="btn red" type="submit">Request a spot</button>
+        <p id="fMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sign">
+      <a class="logo" href="#top" aria-label="NVRSAYNVR, back to top"><b>NVR</b><i>SAY</i><b>NVR</b></a>
+      <p lang="fr-CA">Ne jamais dire jamais.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#basketball">Basketball</a><a href="#soccer">Soccer</a><a href="#football">Football</a><a href="#tennis">Tennis</a><a href="#train">Group training</a>
+    </nav>
+    <p class="ca"><svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></svg>Canada. Prices in Canadian dollars.</p>
+    <p class="fine">Preview site: products, prices and session times are samples.</p>
+  </div>
+</footer>
+
+<dialog id="product" aria-labelledby="pName"><div id="pBody"></div></dialog>
+<dialog id="bag" aria-labelledby="bagTitle">
+  <div class="bagHead"><h2 id="bagTitle">Bag</h2><button type="button" class="x" data-close aria-label="Close bag">Close</button></div>
+  <div id="bagBody"></div>
+</dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
