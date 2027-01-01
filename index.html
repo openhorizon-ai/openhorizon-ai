@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>NVRSAYNVR</title>
-<meta name="claude:search" content="Storefront website for NVRSAYNVR, a Canadian sports company offering group training and apparel for basketball, soccer, football and tennis, with golf, hockey and cricket marked coming soon. Visitors browse each sport, request a training group and add clothing to a bag. Navy, minimalist and futuristic, with rendered mountain scenes in the style of a premium outdoor brand.">
+<meta name="claude:search" content="Storefront website for NVRSAYNVR, a Canadian sports company offering group training and apparel for basketball, soccer, football and tennis, with golf, hockey and cricket marked coming soon. Visitors open each sport in its own tab, request a training group and add clothing to a bag. Navy, minimalist and futuristic, with rendered mountain scenes in the style of a premium outdoor brand.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Group training and apparel for basketball, soccer, football and tennis.">
 <meta name="theme-color" content="#071433">
@@ -15,33 +15,30 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header id="top">
-  <a class="logo" href="#top" aria-label="NVRSAYNVR home"><img src="assets/logo.svg" alt="" width="1000" height="69"></a>
-  <nav id="nav" aria-label="Sports">
-    <a href="#basketball">Basketball</a>
-    <a href="#soccer">Soccer</a>
-    <a href="#football">Football</a>
-    <a href="#tennis">Tennis</a>
-    <a class="later" href="#coming-soon">Coming soon</a>
-  </nav>
+<header id="head">
+  <a class="logo" href="#home" aria-label="NVRSAYNVR home"><img src="assets/logo.svg" alt="" width="1000" height="69"></a>
+  <nav id="nav" aria-label="Sports"></nav>
   <div class="tools">
     <a class="join" href="#train">Join a group</a>
     <button id="bagBtn" type="button" aria-haspopup="dialog">Bag <span id="bagCount">0</span></button>
-    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
   </div>
 </header>
 
 <main id="main">
+  <div id="home" data-view>
   <section class="hero">
     <img src="assets/hero.jpg" alt="A basketball, soccer ball, football and tennis ball on a dark reflective court beneath snow-covered mountains" width="1920" height="1080" fetchpriority="high">
     <div class="copy">
       <h1>Train together. Whatever the season.</h1>
       <p>Group training and apparel for basketball, soccer, football and tennis.</p>
-      <p class="acts"><a class="btn light" href="#train">Find a group</a><a class="btn line" href="#basketball">Shop apparel</a></p>
+      <p class="acts"><a class="btn light" href="#train">Find a group</a><a class="btn line" href="#sports">Shop by sport</a></p>
     </div>
   </section>
 
-  <div id="sports"></div>
+  <section id="sports" class="pick" aria-labelledby="pickH">
+    <div class="wrap"><h2 id="pickH">Pick your sport</h2></div>
+    <div id="tiles"></div>
+  </section>
 
   <section id="coming-soon" class="soon">
     <div class="wrap">
@@ -51,7 +48,11 @@
     <ul id="soonList"></ul>
   </section>
 
-  <section id="train" class="train">
+  </div>
+
+  <div id="views"></div>
+
+  <section id="train" class="train" data-view hidden>
     <div class="wrap">
       <div class="lead">
         <h2>Find your group</h2>
@@ -80,7 +81,7 @@
 <footer>
   <div class="wrap">
     <div class="sign">
-      <a class="logo" href="#top" aria-label="NVRSAYNVR, back to top"><img src="assets/logo-stacked.svg" alt="" width="1000" height="590" loading="lazy"></a>
+      <a class="logo" href="#home" aria-label="NVRSAYNVR, home"><img src="assets/logo-stacked.svg" alt="" width="1000" height="590" loading="lazy"></a>
       <p lang="fr-CA">Ne jamais dire jamais.</p>
     </div>
     <nav aria-label="Footer">

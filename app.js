@@ -4,12 +4,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const cad = n => `$${n}`;
 const gear = Object.fromEntries(SPORTS.flatMap(s => s.gear.map(([id, name, colour, price]) => [id, { id, name, colour, price, sport: s.name }])));
 
+const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v7H3V7zm1.5 0h5V5a2.5 2.5 0 0 0-5 0z"/></svg>';
+
 // ---------- Sport sections ----------
-$('sports').innerHTML = SPORTS.map(s => `
-<section class="sport" id="${s.id}" aria-labelledby="${s.id}-h">
+$('views').innerHTML = SPORTS.map(s => `
+<section class="sport" id="${s.id}" data-view hidden aria-labelledby="${s.id}-h">
   <div class="scene">
     <img src="assets/${s.id}.jpg" alt="${s.alt}" width="1600" height="1000" loading="lazy" style="object-position:${s.focus}">
-    <div class="copy"><h2 id="${s.id}-h">${s.name}</h2><p>${s.line}</p></div>
+    <div class="copy"><h1 id="${s.id}-h">${s.name}</h1><p>${s.line}</p></div>
   </div>
   <div class="groups"><div class="wrap">
     <div class="lead"><h3>Group training</h3><p>${s.note}</p></div>
@@ -21,16 +23,33 @@ $('sports').innerHTML = SPORTS.map(s => `
   </div></div>
 </section>`).join('');
 
-$('soonList').innerHTML = SOON.map(([id, n, alt]) => `<li aria-disabled="true"><img src="assets/${id}.jpg" alt="${alt}" width="800" height="1000" loading="lazy"><div><h3>${n}</h3><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v7H3V7zm1.5 0h5V5a2.5 2.5 0 0 0-5 0z"/></svg>Coming soon</span></div></li>`).join('');
+$('soonList').innerHTML = SOON.map(([id, n, alt]) => `<li aria-disabled="true"><img src="assets/${id}.jpg" alt="${alt}" width="800" height="1000" loading="lazy"><div><h3>${n}</h3><span>${LOCK}Coming soon</span></div></li>`).join('');
 
-// ---------- Header ----------
-const head = $('top'), menu = $('menuBtn');
-const onScroll = () => head.classList.toggle('solid', scrollY > 40);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-const setMenu = o => { head.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); };
-menu.onclick = () => setMenu(!head.classList.contains('open'));
-$('nav').onclick = () => setMenu(false);
-addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+$('tiles').innerHTML = SPORTS.map(s => `<a href="#${s.id}"><img src="assets/${s.id}.jpg" alt="" width="1600" height="1000" loading="lazy"><b>${s.name}</b><span>Training and apparel</span></a>`).join('');
+
+// ---------- Tabs: each sport is a view, chosen by the address (#soccer) so links and Back work ----------
+const nav = $('nav');
+nav.innerHTML = SPORTS.map(s => `<a href="#${s.id}">${s.name}</a>`).join('') +
+  SOON.map(([, n]) => `<span class="locked" aria-disabled="true" title="Coming soon">${LOCK}${n}<small>, coming soon</small></span>`).join('');
+const head = $('head');
+const onScroll = () => head.classList.toggle('solid', scrollY > 40 || !$('train').hidden);
+addEventListener('scroll', onScroll, { passive: true });
+function route() {
+  const el = document.getElementById(location.hash.slice(1)) || $('home');
+  const view = el.closest('[data-view]') || $('home');
+  document.querySelectorAll('[data-view]').forEach(v => { v.hidden = v !== view; });
+  document.querySelectorAll('header a, footer nav a').forEach(a => a.getAttribute('href') === '#' + view.id && !a.matches('.logo') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const tab = nav.querySelector('[aria-current]');
+  nav.scrollTo({ left: tab ? tab.offsetLeft - nav.clientWidth / 2 + tab.offsetWidth / 2 : 0 });
+  const sport = SPORTS.find(s => s.id === view.id);
+  document.title = sport ? `${sport.name} | NVRSAYNVR` : 'NVRSAYNVR';
+  if (sport) pick(sport.id, 0);
+  if (el === view) scrollTo({ top: 0, behavior: 'instant' }); else el.scrollIntoView();
+  onScroll();
+}
+addEventListener('hashchange', route);
+// Clicking the tab you are already on returns to its top.
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) { e.preventDefault(); route(); } });
 
 // ---------- Bag ----------
 const KEY = 'nvrsaynvr-bag';
@@ -76,7 +95,7 @@ document.addEventListener('click', e => {
   const item = t.closest('[data-item]'); if (item) return openItem(item.dataset.item);
   const g = t.closest('[data-group]'); if (g) {
     const [s, i] = g.dataset.group.split(':'); pick(s, i);
-    $('train').scrollIntoView(); $('fName').focus({ preventScroll: true });
+    location.hash = 'train'; setTimeout(() => $('fName').focus({ preventScroll: true }), 60);
   }
 });
 
@@ -104,5 +123,5 @@ $('form').onsubmit = e => {
 const hot = window.claude?.hot;
 hot?.snapshot(() => ({ s: document.querySelector('[name=sport]:checked').value, g: $('fGroup').selectedIndex, v: ['fName', 'fEmail', 'fNote'].map(i => $(i).value) }));
 hot?.ready?.(d => { if (d?.s) { pick(d.s, d.g); ['fName', 'fEmail', 'fNote'].forEach((i, k) => $(i).value = d.v[k]); } });
-if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+route();
 }
