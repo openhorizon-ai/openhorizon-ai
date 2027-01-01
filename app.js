@@ -11,6 +11,7 @@ $('views').innerHTML = SPORTS.map(s => `
 <section class="sport" id="${s.id}" data-view hidden aria-labelledby="${s.id}-h">
   <div class="scene">
     <img src="assets/${s.id}.jpg" alt="${s.alt}" width="1600" height="1000" loading="lazy" style="object-position:${s.focus}">
+    <canvas data-mist="${s.id}" aria-hidden="true" style="object-position:${s.focus}"></canvas>
     <div class="copy"><h1 id="${s.id}-h">${s.name}</h1><p>${s.line}</p></div>
   </div>
   <div class="groups"><div class="wrap">

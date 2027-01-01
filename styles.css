@@ -42,8 +42,8 @@ header nav [aria-current],header nav [aria-current]:hover{font-weight:700;box-sh
 .hero,.scene{position:relative;overflow:hidden;background:var(--navy)}
 .hero{height:min(100svh,960px);min-height:560px}
 .scene{height:min(86svh,820px);min-height:480px}
-.hero>img,.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero>img{object-position:72% 60%}
+.hero>:is(img,canvas),.scene>:is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>:is(img,canvas){object-position:72% 60%}
 .hero::before{content:"";position:absolute;inset:0 0 auto;height:130px;z-index:1;background:linear-gradient(#071433d9,#07143300)}
 .copy{position:absolute;left:0;right:0;max-width:1400px;margin:auto;padding-inline:var(--gut)}
 .hero .copy{bottom:clamp(36px,8vh,88px)}
@@ -54,6 +54,8 @@ header nav [aria-current],header nav [aria-current]:hover{font-weight:700;box-sh
 .copy p{font-size:18px;max-width:34ch;margin-top:14px}.scene .copy p{max-width:none;margin-top:10px}
 .scene h1{font-size:clamp(42px,6.4vw,92px)}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;max-width:none;margin-top:28px;font-size:16px}
+
+canvas[data-mist]{opacity:0;pointer-events:none;transition:opacity 1.6s}canvas[data-mist].on{opacity:1}
 
 /* Training */
 .groups{background:var(--night);padding-block:clamp(40px,5vw,76px)}
@@ -163,7 +165,7 @@ dialog .pills input:checked+span{background:var(--navy);color:#fff;border-color:
 #bag .btn{width:100%}.empty{margin-bottom:20px;color:#42557a}
 
 @media(max-width:1000px){
- .hero>img{height:70%;object-position:92% 60%}.scene>img{height:80%;object-position:20% 60%!important}
+ .hero>:is(img,canvas){height:70%;object-position:92% 60%}.scene>:is(img,canvas){height:80%;object-position:20% 60%!important}
  .hero::after{height:62%;background:linear-gradient(#07143300,#071433 52%)}.scene::after{height:46%;background:linear-gradient(#07143300,#071433 58%)}
  .scene{height:min(68svh,680px);min-height:440px} .scene .copy{padding-left:var(--gut);bottom:12px}.hero .copy{bottom:36px}.hero h1{max-width:none}
  .groups .wrap{grid-template-columns:minmax(0,1fr)}
