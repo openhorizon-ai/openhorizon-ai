@@ -75,6 +75,20 @@ header nav [aria-current],header nav [aria-current]:hover{font-weight:700;box-sh
 .item:hover b{text-decoration:underline;text-underline-offset:4px}
 .item b{font-weight:600}.item .col{grid-column:1/-1;color:#42557a}
 
+/* Physics */
+.law i,#laws i,.why i{font-style:normal;font-weight:300;font-stretch:112%;white-space:nowrap}
+.law{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid #b4c5db}
+.law i{font-size:20px}
+.why{margin-top:28px;padding-top:22px;border-top:1px solid #cbd6e5}.why i{display:block;font-size:34px;line-height:1.2;margin-bottom:10px}.why p{margin-top:6px;color:#33466c}
+.physics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--night)}
+.physics>img{width:100%;height:100%;max-height:860px;object-fit:cover;object-position:50% 45%}
+.physics>div{padding:clamp(40px,6vw,96px) var(--gut) clamp(40px,6vw,96px) 5vw;align-self:center;max-width:760px}
+.physics p{font-size:18px;color:#cddaec;margin:18px 0 34px;max-width:46ch}
+#laws button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;width:100%;min-height:84px;text-align:left;border-top:1px solid #2a427a}
+#laws li:last-child button{border-bottom:1px solid #2a427a}
+#laws i{font-size:clamp(28px,3vw,42px);line-height:1.1}#laws b{display:block}#laws span{color:#cddaec}#laws b{color:#fff}
+#laws button:hover b{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:6px}
+
 /* Sport picker */
 .pick{background:var(--ice);color:var(--ink);padding-top:clamp(48px,6vw,88px)}
 #tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:32px;background:var(--night)}
@@ -165,6 +179,7 @@ dialog .pills input:checked+span{background:var(--navy);color:#fff;border-color:
  .train{padding-top:clamp(40px,5vw,80px)}
 }
 @media(max-width:760px){
+ .physics{grid-template-columns:minmax(0,1fr)}.physics>img{height:380px}.physics>div{padding:40px var(--gut) 48px}
  #tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#tiles a{height:300px;padding-bottom:16px}#tiles img{height:80%}#tiles a::after{height:55%;background:linear-gradient(#07143300,#071433 62%)}
  .train .wrap{grid-template-columns:minmax(0,1fr)}
  footer .wrap{grid-template-columns:minmax(0,1fr)}.fine{text-align:left}

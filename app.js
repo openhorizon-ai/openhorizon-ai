@@ -18,14 +18,15 @@ $('views').innerHTML = SPORTS.map(s => `
     <ul>${s.groups.map(([n, l, t, c], i) => `<li><b>${n}</b><span>${l}</span><span>${t}</span><span>Up to ${c} players</span><button type="button" data-group="${s.id}:${i}" aria-label="Request a spot in ${s.name} ${n}">Request a spot</button></li>`).join('')}</ul>
   </div></div>
   <div class="gear"><div class="wrap">
-    <h3>${s.name} apparel</h3>
-    <div class="grid">${s.gear.map(([id, n, c, p]) => `<button type="button" class="item" data-item="${id}"><img src="assets/${id}.jpg" alt="" width="960" height="1200" loading="lazy"><b>${n}</b><span class="price">${cad(p)}</span><span class="col">${c}</span></button>`).join('')}</div>
+    <h3>Physics-based ${s.name.toLowerCase()} apparel</h3>
+    <div class="grid">${s.gear.map(([id, n, c, p]) => `<button type="button" class="item" data-item="${id}"><img src="assets/${id}.jpg" alt="" width="960" height="1200" loading="lazy"><b>${n}</b><span class="price">${cad(p)}</span><span class="col">${c}</span><span class="law"><i>${PHYSICS[id][1]}</i>${PHYSICS[id][0]}</span></button>`).join('')}</div>
   </div></div>
 </section>`).join('');
 
 $('soonList').innerHTML = SOON.map(([id, n, alt]) => `<li aria-disabled="true"><img src="assets/${id}.jpg" alt="${alt}" width="800" height="1000" loading="lazy"><div><h3>${n}</h3><span>${LOCK}Coming soon</span></div></li>`).join('');
 
-$('tiles').innerHTML = SPORTS.map(s => `<a href="#${s.id}"><img src="assets/${s.id}.jpg" alt="" width="1600" height="1000" loading="lazy"><b>${s.name}</b><span>Training and apparel</span></a>`).join('');
+$('tiles').innerHTML = SPORTS.map(s => `<a href="#${s.id}"><img src="assets/${s.id}.jpg" alt="" width="1600" height="1000" loading="lazy"><b>${s.name}</b><span>Apparel and training</span></a>`).join('');
+$('laws').innerHTML = FEATURED.map(id => `<li><button type="button" data-item="${id}"><i>${PHYSICS[id][1]}</i><span><b>${PHYSICS[id][0]}</b>${gear[id].name}</span></button></li>`).join('');
 
 // ---------- Tabs: each sport is a view, chosen by the address (#soccer) so links and Back work ----------
 const nav = $('nav');
@@ -81,7 +82,8 @@ function openItem(id) {
     <button type="button" class="x" data-close>Close</button>
     <span>${g.sport}</span><h2 id="pName">${g.name}</h2><p>${g.colour}</p><p class="big">${cad(g.price)} CAD</p>
     <fieldset><legend>Size</legend><div class="pills">${SIZES.map(z => `<label><input type="radio" name="size" value="${z}" id="size-${z}" ${z === 'M' ? 'checked' : ''}><span>${z}</span></label>`).join('')}</div></fieldset>
-    <button type="button" class="btn red" id="pAdd">Add to bag</button></div>`;
+    <button type="button" class="btn red" id="pAdd">Add to bag</button>
+    <div class="why"><i>${PHYSICS[id][1]}</i><h3>${PHYSICS[id][0]}</h3><p>${PHYSICS[id][2]}</p></div></div>`;
   $('pAdd').onclick = () => {
     const size = $('pBody').querySelector('input:checked').value, l = bag.find(l => l.id === id && l.size === size);
     l ? l.qty++ : bag.push({ id, size, qty: 1 });
