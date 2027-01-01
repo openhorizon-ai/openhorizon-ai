@@ -15,8 +15,11 @@ $('views').innerHTML = SPORTS.map(s => `
     <div class="copy"><h1 id="${s.id}-h">${s.name}</h1><p>${s.line}</p></div>
   </div>
   <div class="groups"><div class="wrap">
-    <div class="lead"><h3>Group training</h3><p>${s.note}</p></div>
-    <ul>${s.groups.map(([n, l, t, c], i) => `<li><b>${n}</b><span>${l}</span><span>${t}</span><span>Up to ${c} players</span><button type="button" data-group="${s.id}:${i}" aria-label="Request a spot in ${s.name} ${n}">Request a spot</button></li>`).join('')}</ul>
+    <div class="lead"><h3>Training</h3><p>${s.note}</p></div>
+    <ul>
+      <li><b>${TRAINING.name}</b><span>Group session</span><span>${TRAINING.length}</span><span>${cad(TRAINING.price)} per person</span><a href="#train">Request a spot</a></li>
+      <li class="off"><b>${s.name} groups</b><span>${LOCK}Coming soon</span></li>
+    </ul>
   </div></div>
   <div class="gear"><div class="wrap">
     <h3>Physics-based ${s.name.toLowerCase()} apparel</h3>
@@ -26,15 +29,17 @@ $('views').innerHTML = SPORTS.map(s => `
 
 $('soonList').innerHTML = SOON.map(([id, n, alt]) => `<li aria-disabled="true"><img src="assets/${id}.jpg" alt="${alt}" width="800" height="1000" loading="lazy"><div><h3>${n}</h3><span>${LOCK}Coming soon</span></div></li>`).join('');
 
-$('tiles').innerHTML = SPORTS.map(s => `<a href="#${s.id}"><img src="assets/${s.id}.jpg" alt="" width="1600" height="1000" loading="lazy"><b>${s.name}</b><span>Apparel and training</span></a>`).join('');
+$('tiles').innerHTML = SPORTS.map(s => `<a href="#${s.id}"><img src="assets/${s.id}.jpg" alt="" width="1600" height="1000" loading="lazy"><b>${s.name}</b><span>Shop apparel</span></a>`).join('');
 $('laws').innerHTML = FEATURED.map(id => `<li><button type="button" data-item="${id}"><i>${PHYSICS[id][1]}</i><span><b>${PHYSICS[id][0]}</b>${gear[id].name}</span></button></li>`).join('');
 
-// ---------- Tabs: each sport is a view, chosen by the address (#soccer) so links and Back work ----------
+document.querySelectorAll('[data-price]').forEach(e => { e.textContent = cad(TRAINING.price); });
+
+// ---------- Tabs: training and each sport are views, chosen by the address (#soccer) so links and Back work ----------
 const nav = $('nav');
-nav.innerHTML = SPORTS.map(s => `<a href="#${s.id}">${s.name}</a>`).join('') +
+nav.innerHTML = '<a href="#train">Training</a>' + SPORTS.map(s => `<a href="#${s.id}">${s.name}</a>`).join('') +
   SOON.map(([, n]) => `<span class="locked" aria-disabled="true" title="Coming soon">${LOCK}${n}<small>, coming soon</small></span>`).join('');
 const head = $('head');
-const onScroll = () => head.classList.toggle('solid', scrollY > 40 || !$('train').hidden);
+const onScroll = () => head.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true });
 function route() {
   const el = document.getElementById(location.hash.slice(1)) || $('home');
@@ -44,8 +49,7 @@ function route() {
   const tab = nav.querySelector('[aria-current]');
   nav.scrollTo({ left: tab ? tab.offsetLeft - nav.clientWidth / 2 + tab.offsetWidth / 2 : 0 });
   const sport = SPORTS.find(s => s.id === view.id);
-  document.title = sport ? `${sport.name} | NVRSAYNVR` : 'NVRSAYNVR';
-  if (sport) pick(sport.id, 0);
+  document.title = sport ? `${sport.name} | NVRSAYNVR` : view.id === 'train' ? 'Fitness training | NVRSAYNVR' : 'NVRSAYNVR';
   if (el === view) scrollTo({ top: 0, behavior: 'instant' }); else el.scrollIntoView();
   onScroll();
 }
@@ -96,21 +100,21 @@ document.addEventListener('click', e => {
   const t = e.target;
   if (t.closest('[data-close]') || t.tagName === 'DIALOG') return t.closest('dialog')?.close();
   const item = t.closest('[data-item]'); if (item) return openItem(item.dataset.item);
-  const g = t.closest('[data-group]'); if (g) {
-    const [s, i] = g.dataset.group.split(':'); pick(s, i);
-    location.hash = 'train'; setTimeout(() => $('fName').focus({ preventScroll: true }), 60);
-  }
 });
 
 // ---------- Training request ----------
-$('fSport').innerHTML = SPORTS.map((s, i) => `<label><input type="radio" name="sport" id="sport-${s.id}" value="${s.id}" ${i ? '' : 'checked'}><span>${s.name}</span></label>`).join('');
-function groups(id, i = 0) {
-  $('fGroup').innerHTML = SPORTS.find(s => s.id === id).groups.map(([n, l, t]) => `<option>${n}, ${l.toLowerCase()}, ${t}</option>`).join('');
-  $('fGroup').selectedIndex = i;
+$('fWhen').innerHTML = ['Mornings', 'Afternoons', 'Evenings', 'Weekends'].map(w => `<label><input type="checkbox" id="when-${w.toLowerCase()}" value="${w}"><span>${w}</span></label>`).join('');
+const people = () => Math.min(20, Math.max(1, Math.round(+$('fPeople').value) || 1));
+const heads = n => `${n} ${n === 1 ? 'person' : 'people'}`;
+function total() {
+  const n = people();
+  $('fTotal').textContent = `${cad(n * TRAINING.price)} CAD`;
+  $('fEach').textContent = `${heads(n)}, ${TRAINING.length}`;
 }
-function pick(id, i) { $('sport-' + id).checked = true; groups(id, +i); $('fMsg').textContent = ''; }
-$('fSport').onchange = e => groups(e.target.value);
-groups('basketball');
+$('fPeople').oninput = total;
+$('fPeople').onchange = () => { $('fPeople').value = people(); total(); };
+document.querySelectorAll('[data-step]').forEach(b => { b.onclick = () => { $('fPeople').value = Math.min(20, Math.max(1, people() + +b.dataset.step)); total(); }; });
+total();
 const msg = (t, bad) => { $('fMsg').textContent = t; $('fMsg').classList.toggle('bad', !!bad); };
 $('form').onsubmit = e => {
   e.preventDefault();
@@ -119,12 +123,13 @@ $('form').onsubmit = e => {
     if (bad) { f.setAttribute('aria-invalid', 'true'); f.focus(); return msg(m, true); }
   }
   // TODO before launch: send this to a booking service. Nothing leaves the browser today.
-  msg('Your details look good. This is a preview, so the request hasn’t been sent; online booking opens at launch.');
+  msg(`Your details look good: ${heads(people())}, ${cad(people() * TRAINING.price)} for the hour. This is a preview, so the request hasn’t been sent; online booking opens at launch.`);
 };
 
 // Keep a half-written request if the hosted preview reloads.
 const hot = window.claude?.hot;
-hot?.snapshot(() => ({ s: document.querySelector('[name=sport]:checked').value, g: $('fGroup').selectedIndex, v: ['fName', 'fEmail', 'fNote'].map(i => $(i).value) }));
-hot?.ready?.(d => { if (d?.s) { pick(d.s, d.g); ['fName', 'fEmail', 'fNote'].forEach((i, k) => $(i).value = d.v[k]); } });
+const KEEP = ['fPeople', 'fName', 'fEmail', 'fNote'];
+hot?.snapshot(() => ({ v: KEEP.map(i => $(i).value), w: [...document.querySelectorAll('#fWhen :checked')].map(i => i.id) }));
+hot?.ready?.(d => { if (d?.w) { KEEP.forEach((i, k) => { $(i).value = d.v[k]; }); d.w.forEach(i => { $(i).checked = true; }); total(); } });
 route();
 }

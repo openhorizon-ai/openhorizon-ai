@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>NVRSAYNVR</title>
-<meta name="claude:search" content="Storefront website for NVRSAYNVR, a Canadian sports company offering physics-based apparel and group training for basketball, soccer, football and tennis, with golf, hockey and cricket marked coming soon. Visitors open each sport in its own tab, read the physics principle behind each garment, request a training group and add clothing to a bag. Navy, minimalist and futuristic, with rendered mountain scenes where mist slowly drifts, in the style of a premium outdoor brand.">
+<meta name="claude:search" content="Storefront website for NVRSAYNVR, a Canadian sports company offering physics-based apparel for basketball, soccer, football and tennis plus one-hour group fitness training at $30 per person, with golf, hockey and cricket marked coming soon. Visitors open each sport in its own tab, read the physics principle behind each garment, request a training spot and add clothing to a bag. Navy, minimalist and futuristic, with rendered mountain scenes where mist slowly drifts, in the style of a premium outdoor brand.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Physics-based apparel and group training for basketball, soccer, football and tennis.">
+<meta name="description" content="Physics-based apparel for basketball, soccer, football and tennis, and one-hour group fitness training for $30 per person.">
 <meta name="theme-color" content="#071433">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,9 +17,8 @@
 
 <header id="head">
   <a class="logo" href="#home" aria-label="NVRSAYNVR home"><img src="assets/logo.svg" alt="" width="1000" height="69"></a>
-  <nav id="nav" aria-label="Sports"></nav>
+  <nav id="nav" aria-label="Main"></nav>
   <div class="tools">
-    <a class="join" href="#train">Join a group</a>
     <button id="bagBtn" type="button" aria-haspopup="dialog">Bag <span id="bagCount">0</span></button>
   </div>
 </header>
@@ -31,11 +30,19 @@
     <canvas data-mist="hero" aria-hidden="true"></canvas>
     <div class="copy">
       <h1>Physics you can wear.</h1>
-      <p>Science-based apparel and group training for basketball, soccer, football and tennis.</p>
-      <p class="acts"><a class="btn light" href="#train">Find a group</a><a class="btn line" href="#sports">Shop by sport</a></p>
+      <p>Science-based apparel for four sports, plus one-hour group fitness training.</p>
+      <p class="acts"><a class="btn light" href="#train">Train with us</a><a class="btn line" href="#sports">Shop by sport</a></p>
     </div>
   </section>
 
+  <section class="offer" aria-labelledby="offerH">
+    <div class="wrap">
+      <div><h2 id="offerH">General fitness training</h2><p>We’re starting with the base every sport is built on.</p></div>
+      <p class="rate"><b data-price></b><span>per person</span></p>
+      <p class="rate"><b>1</b><span>hour</span></p>
+      <a class="btn red" href="#train">Request a spot</a>
+    </div>
+  </section>
   <section id="physics" class="physics" aria-labelledby="physH">
     <img src="assets/football-shell.jpg" alt="Navy sideline shell jacket with a midnight yoke and red zip pull" width="960" height="1200" loading="lazy">
     <div>
@@ -61,20 +68,30 @@
 
   <div id="views"></div>
 
-  <section id="train" class="train" data-view hidden>
-    <div class="wrap">
+  <section id="train" data-view hidden aria-labelledby="trainH">
+    <div class="scene">
+      <img src="assets/train.jpg" alt="Navy kettlebell and hex dumbbell with the NVRSAYNVR logo on a running track beneath mountains" width="1600" height="1000" loading="lazy" style="object-position:24% 60%">
+      <canvas data-mist="train" aria-hidden="true" style="object-position:24% 60%"></canvas>
+      <div class="copy"><h1 id="trainH">General fitness</h1><p>One hour of group training, $30 per person.</p></div>
+    </div>
+    <div class="train"><div class="wrap">
       <div class="lead">
-        <h2>Find your group</h2>
-        <p>Tell us your sport and level, and we’ll match you with a group that trains the way you do.</p>
+        <h2>Strong for any sport</h2>
+        <p>Strength, conditioning and movement, trained together.</p>
         <dl>
-          <div><dt>Small groups</dt><dd>Every session has a player cap, so coaches can see everyone.</dd></div>
-          <div><dt>Set by level</dt><dd>You train beside people working on the same things.</dd></div>
-          <div><dt>All year</dt><dd>Outdoors while the weather holds, indoors when it doesn’t.</dd></div>
+          <div><dt>Price</dt><dd><b data-price></b> per person, per session</dd></div>
+          <div><dt>Length</dt><dd><b>1 hour</b></dd></div>
+          <div><dt>Time</dt><dd>Tell us what suits you and we’ll confirm a time with you.</dd></div>
+          <div><dt>Coming later</dt><dd>Groups for basketball, soccer, football and tennis.</dd></div>
         </dl>
       </div>
       <form id="form" novalidate>
-        <fieldset><legend>Sport</legend><div class="pills" id="fSport"></div></fieldset>
-        <label for="fGroup">Group</label><select id="fGroup"></select>
+        <div class="people">
+          <label for="fPeople">How many people?</label>
+          <div class="step"><button type="button" data-step="-1" aria-label="One person fewer">−</button><input id="fPeople" type="number" inputmode="numeric" min="1" max="20" value="1" required><button type="button" data-step="1" aria-label="One person more">+</button></div>
+          <p class="sum" aria-live="polite"><b id="fTotal"></b><span id="fEach"></span></p>
+        </div>
+        <fieldset><legend>When works for you? <span>Pick any</span></legend><div class="pills" id="fWhen"></div></fieldset>
         <div class="two">
           <div><label for="fName">Name</label><input id="fName" autocomplete="name" required></div>
           <div><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required></div>
@@ -83,7 +100,7 @@
         <button class="btn red" type="submit">Request a spot</button>
         <p id="fMsg" role="status"></p>
       </form>
-    </div>
+    </div></div>
   </section>
 </main>
 
@@ -94,10 +111,10 @@
       <p lang="fr-CA">Ne jamais dire jamais.</p>
     </div>
     <nav aria-label="Footer">
-      <a href="#basketball">Basketball</a><a href="#soccer">Soccer</a><a href="#football">Football</a><a href="#tennis">Tennis</a><a href="#train">Group training</a>
+      <a href="#basketball">Basketball</a><a href="#soccer">Soccer</a><a href="#football">Football</a><a href="#tennis">Tennis</a><a href="#train">Fitness training</a>
     </nav>
     <p class="ca"><svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></svg>Canada. Prices in Canadian dollars.</p>
-    <p class="fine">Preview site: products, fabric details, prices and session times are samples.</p>
+    <p class="fine">Preview site: products, fabric details and apparel prices are samples.</p>
   </div>
 </footer>
 
