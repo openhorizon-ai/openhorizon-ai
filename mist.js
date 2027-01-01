@@ -1,8 +1,8 @@
 // Living mountains: mist drifts between the ridges and light moves over the snow.
 // A transparent canvas sits on each scene and uses its depth map, so mist passes behind peaks, hoops and goalposts.
 {
-const STRENGTH = 1;   // 0 turns the effect off, 1 is the designed level
-const SPEED = 1;
+const STRENGTH = 2.2;   // 0 turns the effect off, 1 is subtle, 3 is heavy
+const SPEED = 5;        // 1 is a slow drift
 const VERT = 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x, 1. - p.y); gl_Position = vec4(p * 2. - 1., 0., 1.); }';
 const FRAG = `
 precision highp float;
@@ -11,7 +11,8 @@ float hash(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345)
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
   return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
 float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++){ s += a*noise(p); p = p*2.03 + 17.1; a *= .5; } return s; }
-vec4 over(vec4 o, vec3 c, float a){ return vec4(c*a, a) + o*(1.-a); }
+// strength thickens each layer without ever turning it solid
+vec4 over(vec4 o, vec3 c, float a){ a = 1. - pow(1. - a, strength); return vec4(c*a, a) + o*(1.-a); }
 void main(){
   if (uv.y > horizon) { gl_FragColor = vec4(0.); return; }
   vec3 m = texture2D(map, vec2(uv.x, uv.y / horizon)).rgb;
@@ -31,7 +32,7 @@ void main(){
   float low  = 1. - smoothstep(.015, .11, up);
   o = over(o, vec3(.62, .75, .92), smoothstep(.40, .74, far) * high * smoothstep(.16, .34, depth) * (1. - .75*smoothstep(.86, .97, depth)) * open * .62);
   o = over(o, vec3(.50, .64, .84), smoothstep(.34, .72, near) * low * smoothstep(.06, .13, depth) * open * .60);
-  gl_FragColor = o * strength;
+  gl_FragColor = o;
 }`;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
