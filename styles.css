@@ -44,7 +44,7 @@ header nav [aria-current],header nav [aria-current]:hover{font-weight:700;box-sh
 .scene{height:min(86svh,820px);min-height:480px}
 .hero>:is(img,canvas),.scene>:is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero>:is(img,canvas){object-position:72% 60%}
-.hero::before{content:"";position:absolute;inset:0 0 auto;height:130px;z-index:1;background:linear-gradient(#071433d9,#07143300)}
+.hero::before,.scene::before{content:"";position:absolute;inset:0 0 auto;height:130px;z-index:1;background:linear-gradient(#071433d9,#07143300)}
 .copy{position:absolute;left:0;right:0;max-width:1400px;margin:auto;padding-inline:var(--gut)}
 .hero .copy{bottom:clamp(36px,8vh,88px)}
 .hero h1{max-width:9.4em}
@@ -177,7 +177,7 @@ dialog .pills input:checked+span{background:var(--navy);color:#fff;border-color:
  header{flex-wrap:wrap;gap:0;height:112px;background:var(--night);align-content:start}
  header .logo{height:64px}.tools{margin-left:auto;height:64px}
  header nav{order:3;flex:0 0 calc(100% + 2*var(--gut));margin:0 calc(var(--gut)*-1);height:48px;padding-inline:var(--gut);gap:24px;overflow-x:auto;scrollbar-width:none;position:relative;border-top:1px solid #1c3264}
- main{padding-top:112px}.hero{height:min(calc(100svh - 112px),900px)}.hero::before{display:none}
+ main{padding-top:112px}.hero{height:min(calc(100svh - 112px),900px)}.hero::before,.scene::before{display:none}
  .train{padding-top:clamp(40px,5vw,80px)}
 }
 @media(max-width:760px){
